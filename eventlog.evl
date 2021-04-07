@@ -1,0 +1,82 @@
+02/16/06	12:42.03 AM	Controller 0 - Sil3114r5	Device	Informational	Segment created, PathId 2, TargetId 0, PBN 00000000, Capacity 2e938880, Segment Count 1
+02/16/06	12:42.03 AM	Controller 0 - Sil3114r5	RAID	Informational	Start Rebuild, Group 0, Member 2, Highwater Mark 00000000
+02/16/06	05:40.49 AM	Controller 0 - Sil3114r5	RAID	Informational	Rebuild Complete, Group 0, Member 2
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	Controller	Informational	Begin group discovery
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	Device	Error	SRB Status 84, Path/Target 2:0, Sense Data 0b:00:00:00000000 (ShouldMetadataRequestBeRetried)
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	RAID	Informational	Validating Parity group 0 "GRP0", member count: 3 
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	RAID	Informational	Member 0, Group 0 "GRP0", validated
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	Device	Informational	Segment created, PathId 0, TargetId 0, PBN 00000000, Capacity 2e938880, Segment Count 1
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	RAID	Informational	Member 1, Group 0 "GRP0", validated
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	Device	Informational	Segment created, PathId 1, TargetId 0, PBN 00000000, Capacity 2e938880, Segment Count 1
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	RAID	Informational	Failed Member 2, Group 0 "GRP0", converted to spare, PathId 2, TargetId 0
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	Device	Informational	Segment created, PathId 2, TargetId 0, PBN 00000000, Capacity 2e938880, Segment Count 1
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	RAID	Warning	Group 0 "GRP0" status: REDUCED
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	RAID	Informational	Auto Rebuild, Group 0, Member 2, Highwater Mark 00000000
+02/17/06	01:43.17 AM	Controller 0 - Sil3114r5	Controller	Informational	Initialization Complete
+02/17/06	02:05.27 AM	Controller 0 - Sil3114r5	Device	Error	RAID Group/Path/Taget 0:2:0, Sense Data 00:0b:00:00:00000000 (ScsiError)
+02/17/06	02:05.27 AM	Controller 0 - Sil3114r5	RAID	Warning	Member 2 (Path ID = 2, Target ID = 0) dropped from group 0 "GRP0"
+02/17/06	02:05.27 AM	Controller 0 - Sil3114r5	RAID	Error	Rebuild aborted, Group 0, Member 2
+02/17/06	10:18.38 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/17/06	10:35.46 PM	Controller 0 - Sil3114r5	Device	Error	Device Removed at PathId 2, TargetId 0
+02/17/06	10:35.46 PM	Controller 0 - Sil3114r5	Device	Informational	Segment deleted, PathId 2, TargetId 0, PBN 00000000, Capacity 2e938880, Segment Count 0
+02/17/06	10:40.49 PM	Controller 0 - Sil3114r5	Device	Warning	Device Inserted at PathId 2, TargetId 0
+02/17/06	10:40.49 PM	Controller 0 - Sil3114r5	RAID	Informational	Failed Member 2, Group 0 "GRP0", converted to spare, PathId 2, TargetId 0
+02/17/06	10:40.49 PM	Controller 0 - Sil3114r5	Device	Informational	Segment created, PathId 2, TargetId 0, PBN 00000000, Capacity 2e938880, Segment Count 1
+02/17/06	10:40.49 PM	Controller 0 - Sil3114r5	RAID	Informational	Auto Rebuild, Group 0, Member 2, Highwater Mark 00000000
+02/17/06	10:58.44 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	04:03.29 AM	Controller 0 - Sil3114r5	RAID	Informational	Rebuild Complete, Group 0, Member 2
+02/18/06	00:10.16 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	12:19.00 PM	Controller 0 - Sil3114r5	Task	Informational	Delete task
+02/18/06	12:19.02 PM	Controller 0 - Sil3114r5	Task	Informational	Delete task
+02/18/06	00:31.57 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	00:34.06 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	00:35.13 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	00:40.35 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	00:51.39 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	00:51.57 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	00:55.27 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	00:56.57 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	00:57.50 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	00:58.20 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:01.34 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:01.43 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:02.01 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:02.32 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:22.23 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:23.15 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:23.43 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:23.55 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:24.26 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	01:24.50 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	02:46.44 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	02:46.54 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	02:49.48 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	02:50.12 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	02:50.32 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	02:50.45 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	02:56.34 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	02:56.51 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	02:57.09 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	11:23.15 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	11:23.34 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	11:23.52 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/18/06	11:24.09 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	Controller	Informational	Begin group discovery
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	RAID	Informational	Validating Parity group 0 "GRP0", member count: 3 
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	RAID	Informational	Member 0, Group 0 "GRP0", validated
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	Device	Informational	Segment created, PathId 0, TargetId 0, PBN 00000000, Capacity 2e938880, Segment Count 1
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	RAID	Informational	Member 1, Group 0 "GRP0", validated
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	Device	Informational	Segment created, PathId 1, TargetId 0, PBN 00000000, Capacity 2e938880, Segment Count 1
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	RAID	Informational	Member 2, Group 0 "GRP0", validated
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	Device	Informational	Segment created, PathId 2, TargetId 0, PBN 00000000, Capacity 2e938880, Segment Count 1
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	RAID	Warning	Group 0 "GRP0" was not shutdown properly.
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	RAID	Informational	Group 0 "GRP0" status: ONLINE
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	RAID	Informational	Restore Redundancy, group 0, region 4, Highwater Mark 005d2800
+02/19/06	03:19.13 AM	Controller 0 - Sil3114r5	Controller	Informational	Initialization Complete
+02/19/06	03:20.18 AM	Controller 0 - Sil3114r5	RAID	Informational	Restore Complete, Group 0
+02/19/06	06:52.27 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/20/06	11:55.16 AM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/20/06	11:55.33 AM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/20/06	01:02.04 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/20/06	01:02.23 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..
+02/20/06	01:02.26 PM	Controller 0 - Sil3114r5	Application	Informational	Database initialized..

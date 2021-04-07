@@ -1,0 +1,343 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html><!-- InstanceBegin template="../Templates/DCBase.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- InstanceBeginEditable name="doctitle" -->
+<title>Delphi Tutorial - Setting File Summary Info</title>
+<META NAME="keywords" CONTENT="Delphi Tutorial, sample code, File Summary Info,File Info, StgOpenStorageEx, StgCreateStorageEx ">
+<META NAME="description" CONTENT="This Borland Delphi tutorial explains how to to change file summary information using StgOpenStorageEx found in ole32.dll">
+
+<!-- InstanceEndEditable --><!-- InstanceBeginEditable name="head" --><!-- InstanceEndEditable -->
+<style type="text/css" media="all">
+@import url(/CSS/main.css);
+</style>
+
+</head>
+<body>
+<table width="800px">
+  <tr>
+    <td><center>
+        <!-- BEGIN RICH-MEDIA BURST! CODE -->
+        <script language="JavaScript">
+rnum=Math.round(Math.random() * 100000);
+document.write('<scr'+'ipt src="http://www.burstnet.com/cgi-bin/ads/ad2422a.cgi/v=2.0S/sz=468x60A|728x90A/'+rnum+'/NI/RETURN-CODE/JS/"></scr'+'ipt>');
+</script>
+        <noscript>
+        <a href="http://www.burstnet.com/ads/ad2422a-map.cgi/ns/v=2.0S/sz=468x60A|728x90A/" target="_top"> <img src="http://www.burstnet.com/cgi-bin/ads/ad2422a.cgi/ns/v=2.0S/sz=468x60A|728x90A/" border="0" alt="Click Here"></a>
+        </noscript>
+        <!-- END BURST CODE -->
+      </center></td>
+  </tr>
+</table>
+<div id="container">
+  <div id="middle">
+    <h1><!-- InstanceBeginEditable name="PageTitle" -->Delphi Tutorial - Setting File Summary Info<!-- InstanceEndEditable --></h1>
+    <!-- InstanceBeginEditable name="Main" -->
+<div class="AdvertTopBox">
+<script type="text/javascript"><!--
+google_ad_client = "pub-8027051536030207";
+google_ad_width = 250;
+google_ad_height = 250;
+google_ad_format = "250x250_as";
+google_ad_channel ="9562840055";
+google_color_border = "FFFFFF";
+google_color_bg = "FFFFFF";
+google_color_link = "0000FF";
+google_color_url = "000000";
+google_color_text = "000000";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+</div>	  
+<p>Starting with Microsoft Office 6.0, all Office documents have a Summary property 
+sheet in which you can enter the Title, Subject, and Author of the document, 
+along with other qualifying information such as Category, Keywords, and Comments</p>
+<p>In Windows 2000 and Windows Me, all of this Summary information is displayed in 
+a screen tip. But Windows 2000 or, more correctly, the NTFS file system, carries 
+this one step further and allows you to attach Summary information to any 
+registered file type.</p> 
+<p>Windows 2000 is able to do this because of an NTFS feature called multiple data 
+streams. Everything that defines an object is passed to the GUI in a data 
+stream. The FAT, Fat32, and VFAT file systems only provide for a single data 
+stream, so the Summary data has to be embedded in the file, as it is with Office 
+documents, in order to be passed on. With NTFS, however, additional data may be 
+attached to an object in another data stream entirely. So long as the file is 
+copied from one NTFS volume to another, the information continues to be passed 
+along. If you copy from an NTFS volume to a non-NTFS volume, however, you'll be 
+warned that information in the additional data stream will be lost.</p>
+<p>NTFS file system 5.0 provides an implementation of IPropertySetStorage 
+interface for files on an NTFS volume when the files themselves are not compound 
+files. To get a pointer to the NTFS implementation of IPropertySetStorage, we 
+have to call the StgCreateStorageEx function:</p>
+<pre>
+<FONT COLOR=RED><B>function</B></FONT> StgOpenStorageEx <FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>
+ <FONT COLOR=RED><B>const</B></FONT> pwcsName <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> POleStr<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>  <FONT COLOR=GREEN><I>//Pointer to the path of the
+</I></FONT>                            <FONT COLOR=GREEN><I>//file containing storage object
+</I></FONT> grfMode <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> LongInt<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>         <FONT COLOR=GREEN><I>//Specifies the access mode for the object
+</I></FONT> stgfmt <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> DWORD<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>            <FONT COLOR=GREEN><I>//Specifies the storage file format
+</I></FONT> grfAttrs <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> DWORD<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>          <FONT COLOR=GREEN><I>//Reserved; must be zero
+</I></FONT> pStgOptions <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> Pointer<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>     <FONT COLOR=GREEN><I>//Address of STGOPTIONS pointer
+</I></FONT> reserved2 <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> Pointer<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>       <FONT COLOR=GREEN><I>//Reserved; must be zero
+</I></FONT> riid <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> PGUID<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>              <FONT COLOR=GREEN><I>//Specifies the GUID of the interface pointer
+</I></FONT> out stgOpen <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT>              <FONT COLOR=GREEN><I>//Address of an interface pointer
+</I></FONT> IStorage <FONT COLOR=BLUE SIZE=+1><B>)</B></FONT> <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> HResult<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT> stdcall<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT> external <FONT COLOR=PURPLE>'ole32.dll'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT></pre>
+<p>The implementation of IPropertySetStorage on NTFS file system is similar with compound file implementation and available only on Windows 2000. Windows 95 and Windows NT 4.0 and earlier versions cannot access this interface.</p>
+<pre>
+<FONT COLOR=RED><B>procedure</B></FONT> SetFileSummaryInfo<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT><FONT COLOR=RED><B>const</B></FONT> FileName <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> WideString<FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+<FONT COLOR=RED><B>const</B></FONT>
+FmtID_SummaryInformation<FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> TGUID <FONT COLOR=BLUE SIZE=+1>=</FONT>     <FONT COLOR=PURPLE>'{F29F85E0-4FF9-1068-AB91-08002B27B3D9}'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+FMTID_DocSummaryInformation <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> TGUID <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=PURPLE>'{D5CDD502-2E9C-101B-9397-08002B2CF9AE}'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+FMTID_UserDefinedProperties <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> TGUID <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=PURPLE>'{D5CDD505-2E9C-101B-9397-08002B2CF9AE}'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+IID_IPropertySetStorage <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> TGUID <FONT COLOR=BLUE SIZE=+1>=</FONT>     <FONT COLOR=PURPLE>'{0000013A-0000-0000-C000-000000000046}'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+<FONT COLOR=RED><B>const</B></FONT>
+STGFMT_FILE <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>3</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT> <FONT COLOR=GREEN><I>//Indicates that the file must not be a compound file.
+</I></FONT>                 <FONT COLOR=GREEN><I>//This element is only valid when using the StgCreateStorageEx
+</I></FONT>                 <FONT COLOR=GREEN><I>//or StgOpenStorageEx functions to access the NTFS file system
+</I></FONT>                 <FONT COLOR=GREEN><I>//implementation of the IPropertySetStorage interface.
+</I></FONT>                 <FONT COLOR=GREEN><I>//Therefore, these functions return an error if the riid
+</I></FONT>                 <FONT COLOR=GREEN><I>//parameter does not specify the IPropertySetStorage interface,
+</I></FONT>                 <FONT COLOR=GREEN><I>//or if the specified file is not located on an NTFS file system 
+                 volume.
+</I></FONT>
+STGFMT_ANY <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>4</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT> <FONT COLOR=GREEN><I>//Indicates that the system will determine the file type and
+</I></FONT>                <FONT COLOR=GREEN><I>//use the appropriate structured storage or property set
+</I></FONT>                <FONT COLOR=GREEN><I>//implementation.
+</I></FONT>                <FONT COLOR=GREEN><I>//This value cannot be used with the StgCreateStorageEx function.
+</I></FONT>
+
+<FONT COLOR=GREEN><I>// Summary Information
+</I></FONT> PID_TITLE        <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>2</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_SUBJECT      <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>3</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_AUTHOR       <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>4</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_KEYWORDS     <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>5</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_COMMENTS     <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>6</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_TEMPLATE     <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>7</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_LASTAUTHOR   <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>8</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_REVNUMBER    <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>9</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_EDITTIME     <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>10</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_LASTPRINTED  <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>11</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_CREATE_DTM   <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>12</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_LASTSAVE_DTM <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>13</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_PAGECOUNT    <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>14</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_WORDCOUNT    <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>15</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_CHARCOUNT    <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>16</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_THUMBNAIL    <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>17</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_APPNAME      <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>18</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PID_SECURITY     <FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=BROWN>19</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+<FONT COLOR=RED><B>var</B></FONT>
+ PropSetStg<FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> IPropertySetStorage<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> <FONT COLOR=RED><B>array</B></FONT> <FONT COLOR=RED><B>of</B></FONT> TPropSpec<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropStg<FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> IPropertyStorage<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> <FONT COLOR=RED><B>array</B></FONT> <FONT COLOR=RED><B>of</B></FONT> TPropVariant<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ Stg<FONT COLOR=BLUE SIZE=+1><B>:</B></FONT> IStorage<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+<FONT COLOR=RED><B>begin</B></FONT>
+ OleCheck<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>StgOpenStorageEx<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>PWideChar<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>FileName<FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>,</B></FONT>
+ STGM_SHARE_EXCLUSIVE <FONT COLOR=RED><B>or</B></FONT> STGM_READWRITE<FONT COLOR=BLUE SIZE=+1><B>,</B></FONT>
+ STGFMT_ANY<FONT COLOR=BLUE SIZE=+1><B>,</B></FONT>
+ <FONT COLOR=BROWN>0</FONT><FONT COLOR=BLUE SIZE=+1><B>,</B></FONT> <FONT COLOR=RED><B>nil</B></FONT><FONT COLOR=BLUE SIZE=+1><B>,</B></FONT>  <FONT COLOR=RED><B>nil</B></FONT><FONT COLOR=BLUE SIZE=+1><B>,</B></FONT> <FONT COLOR=BLUE SIZE=+1>@</FONT>IID_IPropertySetStorage<FONT COLOR=BLUE SIZE=+1><B>,</B></FONT> stg<FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ PropSetStg <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> Stg <FONT COLOR=RED><B>as</B></FONT> IPropertySetStorage<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ OleCheck<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>PropSetStg<FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>Create<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>FmtID_SummaryInformation<FONT COLOR=BLUE SIZE=+1><B>,</B></FONT> FmtID_SummaryInformation<FONT COLOR=BLUE SIZE=+1><B>,</B></FONT>
+            PROPSETFLAG_DEFAULT<FONT COLOR=BLUE SIZE=+1><B>,</B></FONT> STGM_CREATE <FONT COLOR=RED><B>or</B></FONT> STGM_READWRITE <FONT COLOR=RED><B>or</B></FONT> 
+            STGM_SHARE_EXCLUSIVE<FONT COLOR=BLUE SIZE=+1><B>,</B></FONT> PropStg<FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ Setlength<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>PropSpec<FONT COLOR=BLUE SIZE=+1><B>,</B></FONT><FONT COLOR=BROWN>5</FONT><FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>0</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>ulKind <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PRSPEC_PROPID<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>0</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>propid <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PID_AUTHOR<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>1</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>ulKind <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PRSPEC_PROPID<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>1</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>propid <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PID_TITLE<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>2</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>ulKind <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PRSPEC_PROPID<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>2</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>propid <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PID_SUBJECT<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>3</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>ulKind <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PRSPEC_PROPID<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>3</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>propid <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PID_KEYWORDS<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>4</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>ulKind <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PRSPEC_PROPID<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>4</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>propid <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> PID_COMMENTS<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ SetLength<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>PropVariant<FONT COLOR=BLUE SIZE=+1><B>,</B></FONT><FONT COLOR=BROWN>5</FONT><FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>0</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>vt <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> VT_LPWSTR<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>0</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>pwszVal <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=PURPLE>'Perevoznyk'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>1</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>vt <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> VT_LPWSTR<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>1</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>pwszVal <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=PURPLE>'Delphi Demo Title'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>2</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>vt <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> VT_LPWSTR<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>2</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>pwszVal <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=PURPLE>'NTFS Storage'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>3</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>vt <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> VT_LPWSTR<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>3</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>pwszVal <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=PURPLE>'Delphi'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>4</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>vt <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> VT_LPWSTR<FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>4</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>pwszVal <FONT COLOR=BLUE SIZE=+1><B>:</B></FONT><FONT COLOR=BLUE SIZE=+1>=</FONT> <FONT COLOR=PURPLE>'No Comments'</FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+
+ OleCheck<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>PropStg<FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>WriteMultiple<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT><FONT COLOR=BROWN>5</FONT><FONT COLOR=BLUE SIZE=+1><B>,</B></FONT> <FONT COLOR=BLUE SIZE=+1>@</FONT>PropSpec<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>0</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B>,</B></FONT> <FONT COLOR=BLUE SIZE=+1>@</FONT>PropVariant<FONT COLOR=BLUE SIZE=+1><B>[</B></FONT><FONT COLOR=BROWN>0</FONT><FONT COLOR=BLUE SIZE=+1><B>]</B></FONT><FONT COLOR=BLUE SIZE=+1><B>,</B></FONT> <FONT COLOR=BROWN>2</FONT> <FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+ PropStg<FONT COLOR=BLUE SIZE=+1><B><FONT COLOR=BLUE SIZE=+1><B>.</B></FONT></B></FONT>Commit<FONT COLOR=BLUE SIZE=+1><B>(</B></FONT>STGC_DEFAULT<FONT COLOR=BLUE SIZE=+1><B>)</B></FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+<FONT COLOR=RED><B>end</B></FONT><FONT COLOR=BLUE SIZE=+1><B>;</B></FONT>
+</pre>
+<p>If a specified property already exists, its value is replaced with the 
+new one, even when the old and new types for the property value are 
+different. If the specified property does not already exist, that property is 
+created.</p>
+<p>Property sets, not including the data for nonsimple properties, are limited to 
+256 KB in size for Windows&nbsp;NT 4.0 systems and earlier. For Windows&nbsp;2000, 
+Windows&nbsp;XP and Windows Server&nbsp;2003 family, OLE property sets are limited to 
+1&nbsp;MB. If these limits are exceeded, the operation fails and the caller receives 
+an error message. There is no possibility of a memory leak or overrun</p>
+<p>This tutorial was kindly provided by <a href="http://users.chello.be/ws36637">Serge Perevoznyk</a></p>
+
+ 
+	  <!-- InstanceEndEditable --> <br>
+    <script type="text/javascript"><!--
+google_ad_client = "pub-8027051536030207";
+google_ad_width = 468;
+google_ad_height = 60;
+google_ad_format = "468x60_as";
+google_ad_channel ="9755199298";
+google_color_border = "FFFFFF";
+google_color_bg = "FFFFFF";
+google_color_link = "0000FF";
+google_color_url = "000000";
+google_color_text = "000000";
+//--></script>
+    <script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+    <center>
+      <!-- SiteSearch Google -->
+      <form method="get" action="http://www.google.com/custom" target="google_window">
+        <table border="0" bgcolor="#ffffff">
+          <tr>
+            <td nowrap="nowrap" valign="top" align="left" height="32"><a href="http://www.google.com/"> <img src="http://www.google.com/logos/Logo_25wht.gif"
+border="0" alt="Google"></a> <br/>
+              <input type="hidden" name="domains" value="www.Delphi-Central.com">
+              <input type="text" name="q" size="31" maxlength="255" value="">
+              <input type="submit" name="sa" value="Search">
+            </td>
+          </tr>
+          <tr>
+            <td nowrap="nowrap"><table>
+                <tr>
+                  <td><input type="radio" name="sitesearch" value="">
+                    <font size="-1" color="#000000">Web</font> </td>
+                  <td><input type="radio" name="sitesearch" value="www.Delphi-Central.com" checked="checked">
+                    <font size="-1" color="#000000">www.Delphi-Central.com</font> </td>
+                </tr>
+              </table>
+              <input type="hidden" name="client" value="pub-8027051536030207">
+              <input type="hidden" name="forid" value="1">
+              <input type="hidden" name="channel" value="0901509782">
+              <input type="hidden" name="ie" value="ISO-8859-1">
+              <input type="hidden" name="oe" value="ISO-8859-1">
+              <input type="hidden" name="cof" value="GALT:#008000;GL:1;DIV:#336699;VLC:663399;AH:center;BGC:FFFFFF;LBGC:F9EFDD;ALC:0000FF;LC:0000FF;T:000000;GFNT:0000FF;GIMP:0000FF;LH:50;LW:189;L:http://www.delphi-central.com/images/logoline.gif;S:http://www.delphi-central.com/;FORID:1;">
+              <input type="hidden" name="hl" value="en">
+            </td>
+          </tr>
+        </table>
+      </form>
+      <!-- SiteSearch Google -->
+    </center>
+    <div id="pagefooter">
+    [<A HREF="/">Home</A>] [<a href="/search.aspx">Search</a>] [<A HREF="/tutorials/">Delphi Tutorials</A>] [<A HREF="/hints/">Hints &amp; Tips</A>] [<A HREF="/feedback.aspx">Feedback</A>] [<A HREF="/privacy.aspx">Privacy</A>]<br>
+    <br>
+    Copyright 1997-2005 Delphi Central. Delphi is a trademark of <a href="http://www.borland.com" target="_blank">Borland</a> International, Inc.</div>
+</div>
+<div id="leftEdge">
+  <div class="leftBox"> <A HREF="http://www.delphi-central.com"><img src="/images/logo3.gif" border=0 height=92 width=103 hspace=2 vspace=2 align="middle" alt="Delphi Central - Delphi Programming Tutorials, Hints and Tips"></A> </div>
+<div class="leftBox">
+<div class="Nav">
+<h4><a href="http://www.delphi-central.com" target="_top">Home</a></h4><div class="line"></div>
+<p><a href="/tutorials1.aspx">Delphi Tutorials</a></p>
+<p><a href="/hints/">Hints and Tips</a></p>
+<p><a href="/search.aspx">Search</a></p>
+<p><a href="/links.aspx">Links</a></p>
+<p><a href="/feedback.aspx">Feedback</a></p>
+<p><a href="/about.aspx">About</a></p>
+</div>
+</div>
+<div class="leftBox">
+<center>
+<div class="sideAdvert">
+        <script type="text/javascript"><!--
+google_ad_client = "pub-8027051536030207";
+google_ad_width = 120;
+google_ad_height = 600;
+google_ad_format = "120x600_as";
+google_ad_channel ="7995586797";
+google_color_border = "F9EFDD";
+google_color_bg = "F9EFDD";
+google_color_link = "000000";
+google_color_url = "000000";
+google_color_text = "000000";
+//--></script>
+        <script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+      </div>
+    </center>
+  </div>
+  <div class="leftBox">
+<form name="_ctl0" method="post" action="File_Summary.aspx" id="_ctl0">
+<input type="hidden" name="__VIEWSTATE" value="dDwxMjMyMjg0NjY1Ozs+xAbCs0v4dWp5lZv7mnceE7LvUKA=" />
+
+<div class="Nav">
+<h4>Updates</h4><div class="line"></div>
+<p><span id="lblMessage">Email when updated</span></p>
+<p><input name="ebSubscribeEmail" type="text" id="ebSubscribeEmail" /></p>
+<p><input type="submit" name="btnSend" value="Submit" id="btnSend" /></p>
+</div>
+</form>
+</div>
+<div class="leftcentered">
+<p><iframe width="120" height="213" scrolling="no" frameborder=0 src="http://rcm-uk.amazon.co.uk/e/cm?t=delphicentral-21&l=st1&search=delphi&mode=software-uk&p=6&o=2&f=ifr">
+      <table border='0' cellpadding='0' cellspacing='0' width='120' height='213'>
+        <tr>
+          <td><p><A HREF='http://www.amazon.co.uk/exec/obidos/redirect-home/delphicentral-21' target=_blank><img src="http://images-eu.amazon.com/images/G/02/associates/recommends/default_120x213.gif" width=120 height=213 border="0" access=regular></a></p></td>
+        </tr>
+      </table>
+      </iframe>
+    </p>
+  </div>
+</div>
+<div id="rightEdge">
+<div class="rightBox">
+<div class="Nav">
+<h4>Most Popular</h4><div class="line"></div>
+<p><A href="/dynamicdll.aspx">Dynamically Loading DLL's</A></p>
+<p><A href="/iconex.aspx">An Icon Extractor and Viewer</A></p>
+<p><A href="/movecontrun.aspx">How to Move Controls and Save their Positions</A></p>
+<p><A href="/runtime.aspx">Creating Controls at Run Time</A></p>
+<p><A href="/wierd.aspx">How to Implement Weird Shaped Windows</A></p>
+</div>
+</div>
+<div class="rightBox" align="center">
+    <!-- BEGIN RICH-MEDIA BURST! CODE -->
+    <script language="JavaScript">
+rnum=Math.round(Math.random() * 100000);
+document.write('<scr'+'ipt src="http://www.burstnet.com/cgi-bin/ads/sk2422a.cgi/v=2.0S/sz=120x600A/'+rnum+'/RETURN-CODE/JS/"></scr'+'ipt>');
+</script>
+    <noscript>
+    <a href="http://www.burstnet.com/ads/sk2422a-map.cgi/ns/v=2.0S/sz=120x600A/" target="_top"> <img src="http://www.burstnet.com/cgi-bin/ads/sk2422a.cgi/ns/v=2.0S/sz=120x600A/" border="0" alt="Click Here"></a>
+    </noscript>
+    <!-- END BURST CODE -->
+  </div>
+<div class="rightBox">
+<div class="Nav">
+<h4>Latest Delphi Hints</h4><div class="line"></div>
+<p><a href="/Hints/PolyLine.aspx">Use PolyLine rather than MoveTo and LineTo</a></p>
+<p><a href="/Hints/HideButtonTaskbar.aspx">Hiding your application from the Taskbar</a></p>
+<p><a href="/Hints/HideWindowsTaskBar.aspx">How to hide and show the Windows Taskbar</a></p>
+<p><a href="/Hints/ShowStartMenu.aspx">How to programmatically press the &quot;Start&quot; Button</a></p>
+</div>
+</div>
+</div>
+<br>
+<!-- InstanceBeginEditable name="BelowLeftSide" --> <!-- InstanceEndEditable -->
+</body>
+<!-- InstanceEnd --></html>

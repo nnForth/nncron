@@ -1,0 +1,2 @@
+PROC-EXIST: не работает "Can't adjust token privelege. Error # 1300"
+

@@ -1,0 +1,6 @@
+Action: Application
+edOption: "Work directory", StartIn:
+cbOption: Open,Normal,ShowNormal,Minimized,ShowMinimized,Maximized,ShowMaximized,Hidden,SWHide
+cbOption: Priority,Normal,NormalPriority,High,HighPriority,Realtime,RealtimePriority,Idle,IdlePriority,ShowMaximized,SWHide
+
+Name: 

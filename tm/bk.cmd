@@ -1,0 +1,1 @@
+@nnbackup -i . -o backup -n 9 -s -x backup\*

@@ -1,0 +1,60 @@
+
+CLASS: AddCrontabDialog <SUPER FrameWindow
+120 CONSTANT width
+70 CONSTANT height
+13 CONSTANT but_h
+37 CONSTANT but_w
+: but_col ( # -- col ) but_w 5 + * width 1st-col + SWAP - 5 - ;
+: but_row height but_h 2* - 5 - ;
+: button  WITH Control but_col but_row pos but_w but_h size tabstop ENDWITH ;
+
+    var vResult
+
+    Static OBJ st_crontab
+        :init a v  0 1 10 1 ps 471 RES text ;
+    Edit OBJ ed_crontab 
+        :init a v  1 1 10 1 ps tabstop ;
+
+    M: onOk TRUE vResult ! 0 Close ;
+    Button OBJ but_ok
+        :init a v 2 button 200 RES text ['] onOk OnClick ! ;
+    M: onCancel FALSE vResult ! 0 Close ;
+    Button OBJ but_cancel
+        :init a v 1 button 201 RES text ['] onCancel OnClick ! ;
+                
+M: Create
+    0 TO 1st-row 0 TO 1st-col    
+    0 Create
+    width height Center
+    AutoCreate
+    470 RES SetText
+    ed_crontab SetFocus
+;
+M: GetCrontab  ed_crontab GetText ;
+M: SetCrontab  ed_crontab SetText ;
+
+;CLASS
+
+AddCrontabDialog POINTER act
+
+: xx SP@ DUP . 3 CELLS OVER + SWAP DO I @ . CELL +LOOP CR ;
+
+: AddCrontab ( a u -- a1 u1 )
+    xx
+    AddCrontabDialog NEW TO act
+    act Create
+    xx
+    act SetCrontab
+    xx
+    act ShowModal
+    xx
+    act Run
+    xx
+    act GetCrontab PAD ZPLACE
+    xx
+    act vResult @
+    act SELF DELETE
+    xx
+    IF PAD ASCIIZ> ELSE S" " THEN
+    xx
+;

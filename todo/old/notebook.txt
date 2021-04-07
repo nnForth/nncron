@@ -1,0 +1,256 @@
+* OnceA*, Time:, Also, Watch* combined usage bug is fixed;
+
+********************************************************
+> nnCron 1.88 is available for download.
+> Upgrade is free for registered users.
+> http://www.nncron.ru/download/nncron188.exe
+
+Changes (since 1.88 pre8):
+
++ words ONLYDIR, ONLYNAME - parsing a string with file path and file name
+* bug with negative values in 'tm.ini' (window position) was fixed
+* WatchProcStop: bug fixed
+* wrong Win9x version info was displayed
+
+Complete list of changes:
+http://www.nncron.ru/history/nncron.shtml
+********************************************************
+
+http://www.eserv.ru/shop/inv.php3?item=35&q=1
+(http://www.eserv.ru/eserv/order/)
+
+Статистика: http://www.nncron.ru/cgi-bin/awstats.pl?config=www.nncron.ru
+
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"HungAppTimeout"="500"
+"WaitToKillAppTimeout"="2000"
+"AutoEndTasks"="1"
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control]
+"WaitToKillServiceTimeout"="1000"
++ вот ещё: (отладчик NTIce поменял)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory
+Management]
+"DisablePagingExecutive"=dword:00000001
+"EnforceWriteProtection"=dword:00000000
+
+<meta http-equiv="Refresh" content="1;  URL=http://www.nncron.ru/download/nncron188b12.exe">
+
+http://www.nbk.orc.ru/nncron/utils/colorer/forth.zip
+
+http://www.forth.org.ru/~ac/spf/spf375-089.rar
+
+FYI: there is nnCron support mail-list:
+(http://groups.yahoo.com/group/nnCron/join)
+We have created recently this mail-list and we will be glad, if you
+subscribe this mail-list. Ask question in this group. It will be
+useful for other users.
+
+Вот список сообщений, которые можно посылать запущенной Миранде:
+
+ID_STATUS_OFFLINE    171143
+ID_STATUS_ONLINE     171144
+ID_STATUS_AWAY       171145
+ID_STATUS_DND        171146
+ID_STATUS_NA         171147
+ID_STATUS_OCCUPIED   171148
+ID_STATUS_FREECHAT   171149
+ID_STATUS_INVISIBLE  171150
+ID_STATUS_ONTHEPHONE 171151
+ID_STATUS_OUTTOLUNCH 171152
+
+
+   beta 12 (20.Nov.02)
+    * %FOLDER-WINDOWS% исправлена для Win9x
+    + Новый плагин system.spf
+    + Удалённая консоль (см. nncron.ini параметры: RemConsole, 
+      RemConsolePort:, RemAllowed:, RemDisallowed:)
+    * FILE-DELETE: filename -> [RECURSIVE] FILE-DELETE: filemask
+    + Title: "console title"
+    + WIN-SET-TITLE: "pattern" "new title"
+    * WIN- команды могут обрабатывать handle в качестве параметра 
+      (в десятичном и в 16-м виде).
+    * исправлена ошибка SYS-SET.
+    + tm.exe Console <host> <port>
+    + window handle в WinSpy
+    * Изменена процедура обновления nncron.ini при установке новой версии.
+
+
+1.88 
+beta 10 (28.Oct.02)
+* Исправлена ошибка FREE-SPACE:
++ Новое слово SYS-SET, которое служит для установки глобальных
+  переменных окружения (environment variables)
+* Ошибки в WatchLogon: and WatchLogoff: исправлены
+* example.tab изменился.
+* Исправлена ошибка, которая возникала при добавлении напоминания
+  в случае отсутствия CRLF в конце последней строки в кронтабе.
+* Диалог Добавить/Изменить crontab/plug-in изменён
++ Новое слово PROC-ID. Имеет смысл только после START-APP:
+* KILL: теперь принимает и PID в качестве параметра (KILL: "proc_name OR proc_id")
+* WIN-TOPMOST:, WIN-NOTOPMOST: исправлены
+* Улучшен алгоритм работы WatchFile: и WatchDir:
++ Новое слово WIN-RESIZE ( w h -- )
+* Не запускался файл справки при запуске из меню в Windows 9x/ME,
+  а также при запуске с ключом -ns
++ Новая опция PROC-FULLPATH для слова PROC-EXIST:
+  Но возможно и неявное сравнение с полным путём приложения,
+  если в маске будет присутствовать хотя бы один знак \
+
+beta 11 (02.Oct.02)
++ BALLOON: "tooltip title" "tooltip text"
+* Эпизодическое падения при выборе пункта меню "help" устранено
++ SUSPEND-CRON, RESUME-CRON и соответствующий пункт меню
+* Исправлена ошибка WatchHotKey: возникавшая при раскладке по умолчанию не US
+* Watch* bug fixed
+* FOR-FILES: изменён (теперь каталоги тоже проверяются на совпадение с 
+  маской, но обход, в случае RECURSIVE осуществляется по маске *.*
++ Новое слово FF-EXIT, которое завершает цикл FOR-FILES:
++ Новая опция  Log2StdOut (nncron.ini)
+
+
+************************************************************************
+nnCron
+------
+Лицензия на использование и распространение
+-------------------------------------------
+
+Эта лицензия действительна только для граждан стран бывшего СССР.
+
+Все авторские права nnCron принадлежат только автору - Немцеву Николаю.
+
+nnCron бесплатен для граждан стран бывшего СССР при условии частного
+и некоммерческого использования. Для коммерческого или корпоративного
+использования программы нужно получить платную лицензию.
+
+Инструкция по регистрации и созданию бесплатного ключа находится в
+разделе "Регистрация программы" документации nnCron.
+
+Автор оставляет за собой право отменить действие данной лицензии
+для любой из следующих версий nnCron. 
+
+nnCron распространяется свободно, при условии того, что настоящий
+дистрибутив не изменен. Ни одно частное лицо или организация не может
+брать плату за распространение nnCron без письменного разрешения
+автора.
+
+nnCron ПОСТАВЛЯЕТСЯ ПО ПРИНЦИПУ "AS IS".
+НИКАКИХ ГАРАНТИЙ НЕ ПРИЛАГАЕТСЯ И НЕ ПРЕДУСМАТРИВАЕТСЯ.
+ВЫ ИСПОЛЬЗУЕТЕ ЭТО ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ НА СВОЙ РИСК.
+АВТОР НЕ БУДЕТ ОТВЕЧАТЬ НИ ЗА КАКИЕ ПОТЕРИ ИЛИ ИСКАЖЕНИЯ ДАННЫХ,
+ЛЮБУЮ УПУЩЕННУЮ ВЫГОДУ В ПРОЦЕССЕ ИСПОЛЬЗОВАНИЯ ИЛИ
+НЕПРАВИЛЬНОГО ИСПОЛЬЗОВАНИЯ ЭТОГО ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ.  
+
+
+Вы не можете использовать, копировать, эмулировать, создавать
+новые версии, сдавать в наем или аренду, продавать, изменять,
+декомпилировать, дизассемблировать, изучать код программы другими
+способами, иначе, чем определено настоящим лицензионным
+соглашением. Любое такое нелегальное использование означает
+автоматическое и немедленное прекращение действия настоящего
+соглашения и может преследоваться по закону.
+
+Все права не предоставленные здесь явно сохраняются за Немцевым Николаем.
+
+Установка и использование nnCron означает, что вы понимаете положения
+настоящего лицензионного соглашения и согласны с ними.
+
+Если почему-либо вы не согласны ни с этим лицензионным соглашением,
+ни с соглашением, приведенным в файле license.txt, вам необходимо
+удалить файлы дистрибутива nnCron с ваших устройств хранения
+информации и прекратить использование nnCron.
+
+Благодарю за использование nnCron.
+                                       Немцев Николай.
+************************************************************************
+
+
+ Решил   вот   сделать   pегулиpование  гpомкости  звука  в  Винампе
+   посpедством эхотага. До этого пользовал DreamKeys-ом.
+   Hаpыл список системных сообщений, котоpые винамп ловит:
+   WM_COMMAND Messages
+
+   Previous track button 40044
+   Next track button 40048
+   Play button 40045
+   Pause/Unpause button 40046
+   Stop button 40047
+   Fadeout and stop 40147
+   Stop after current track 40157
+   Fast-forward 5 seconds 40148
+   Fast-rewind 5 seconds 40144
+   Start of playlist 40154
+   Go to end of playlist  40158
+   Open file dialog 40029
+   Open URL dialog 40155
+   Open file info box 40188
+   Set time display mode to elapsed 40037
+   Set time display mode to remaining 40038
+   Toggle preferences screen 40012
+   Open visualization options 40190
+   Open visualization plug-in options 40191
+   Execute current visualization plug-in 40192
+   Toggle about box 40041
+   Toggle title Autoscrolling 40189
+   Toggle always on top 40019
+   Toggle Windowshade 40064
+   Toggle Playlist Windowshade 40266
+   Toggle doublesize mode 40165
+   Toggle EQ 40036
+   Toggle playlist editor 40040
+   Toggle main window visible 40258
+   Toggle minibrowser 40298
+   Toggle easymove 40186
+   Raise volume by 1% 40058
+   Lower volume by 1% 40059
+   Toggle repeat 40022
+   Toggle shuffle 40023
+   Open jump to time dialog 40193
+   Open jump to file dialog 40194
+   Open skin selector 40219
+   Configure current visualization plug-in 40221
+   Reload the current skin 40291
+   Close Winamp 40001
+   Moves back 10 tracks in playlist 40197
+   Show the edit bookmarks 40320
+   Adds current track as a bookmark 40321
+   Play audio CD 40323
+   Load a preset from EQ 40253
+   Save a preset to EQF 40254
+   Opens load presets dialog 40172
+   Opens auto-load presets dialog 40173
+   Load default preset 40174
+   Opens save preset dialog 40175
+   Opens auto-load save preset 40176
+   Opens delete preset dialog 40178
+   Opens delete an auto load preset dialog 40180
+
+   Сваял такие вот задачки.
+#( Winamp_IncVolume
+  WatchHotKey: "^+@="
+  Action:
+      WIN-EXIST: "Winamp v1.x"
+      IF
+          5 0 DO
+           0 40058 273 WIN-HWND SendMessageA DROP
+          LOOP
+      THEN
+  )#
+
+#( Winamp_DecVolume
+  WatchHotKey: "^+@-"
+  Action:
+      WIN-EXIST: "Winamp v1.x"
+      IF
+          5 0 DO
+            0 40059 273 WIN-HWND SendMessageA DROP
+          LOOP
+      THEN
+  )#
+
+      Честно  говоpя,  с  командой  отпpавки сообщения окну я не очень
+   pазобpался, поэтому взял ее из пpимеpа в example.tab. Все pаботает,
+   но  между  запусками  задачи  (напpимеp,  ежели  нажать  клавиши  и
+   деpжать)  пpоходит где-то около секунды. Можно как-то ускоpить этот
+   пpоцесс?
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

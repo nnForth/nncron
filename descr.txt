@@ -1,0 +1,49 @@
+  nnCron is an advanced and very 
+  powerful scheduler, scripting tool and automation 
+  manager. nnCron is very small in size (350k), 
+  but its capabilities are truly colossal. Besides 
+  possessing the traditional scheduler features 
+  (starting programs, displaying reminder messages 
+  and opening documents at specified time), nnCron 
+  also can:</p>
+<ul>
+  <li>start any program as a service</li>
+  <li>run tasks as a specified user</li>
+  <li>shut down and hibernate the computer or put 
+    it into sleep mode at a specified time</li>
+  <li>&quot;wake up&quot; the computer in order 
+    to run a task</li>
+  <li>display, hide, close, kill, minimize, maximize 
+    and hide to system tray specified windows</li>
+  <li>display messages on screen and write them 
+    in a log file</li>
+  <li>work with clipboard, files and registry</li>
+  <li>emulate keyboard input and mouse activities</li>
+  <li>dial and hang up</li>
+  <li>use the system speaker to make beeps of designated 
+    length and frequency</li>
+  <li>play audio files</li>
+  <li>sync system time</li>
+  <li>assign a specified priority to a process</li>
+  <li> terminate any running process</li>
+  <li>restart automatically after fatal errors</li>
+  <li>keep track of files, flags, windows, processes, 
+    mouse activities, periods of idle time, keyboard 
+    shortcuts, getting online/off line, insertion 
+    of disk in a drive, presence of a host in network 
+    (ping), amount of free space on a disk, etc., 
+    etc.</li>
+</ul>
+<p>nnCron understands cron table format (Unix) and 
+  is managed with easy-to-edit text crontab files. 
+  However, for those who prefer to work in a GUI 
+  environment, the program has a graphical shell 
+  which can be used to remove, add, edit and run 
+  tasks, set up reminders, change program settings.</p>
+<p>nnCron has its own powerful (Forth-compatible) 
+  scripting language, allows to use VBScript/JScript, 
+  as well as regular expressions, and can be further 
+  extended with plugins. It can be started as a 
+  service or as a regular standalone application. 
+  You can examine nnCron features in depth by reading 
+  it's online documentation.

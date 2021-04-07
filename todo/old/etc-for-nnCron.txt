@@ -1,0 +1,33 @@
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+From:    Valery Kondakoff <strauss@orc.ru>
+To:      Nicholas Nemtsev <nemtsev@nncron.ru>
+Date:    Friday, March 7, 2003, 7:22:28 PM
+Subject: etc для nnCron
+Files:   <нет>
+--====----====----====----====----====----====----====----====----====----===--
+Hello, Nicholas!
+
+  Слушай, неплохо было бы (посепенно - к следующем релизу) перевести
+  все служебные текстовые файлы nnCron в каталог 'etc' - как в бекапе.
+
+  Что ты думаешь по этому поводу? А то очень много скопилось файлов:
+  once.txt, filechange.txt, htime.txt. Негоже все это в корне держать.
+
+  Другой вопрос: есть ли корректный способ сделать это (не потеряв
+  совместимости со старыми версиями крона).
+
+  Ну и главный вопрос: стоит ли овчина?.. :)
+
+-- 
+Best regards,
+ Valery Kondakoff
+ http://www.nbk.orc.ru (Ne Bey Kopytom) 
+ http://www.nbk.orc.ru/mtb (MTB riding in Moscow)
+ 
+PGP key: mailto:pgp-public-keys@keys.pgp.net?subject=GET%20strauss@orc.ru
+
+np: Plone - Top & Low Rent (For Beginner Piano)
+
+
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+

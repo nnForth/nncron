@@ -1,0 +1,83 @@
+Messages
+msg # 1
+Return-Path: <apposite@abv.bg>
+Received: from 218.152.205.241 ([218.152.205.241])
+    by mx1.pskov.ru (8.12.9p2/8.12.9) with SMTP id j6J4MNAg017299
+    for <konovalov@pskov.ru>; Tue, 19 Jul 2005 08:22:28 +0400 (MSD)
+    (envelope-from apposite@abv.bg)
+Message-ID: <3c2601c58c17$568dbe11$133e0367@abv.bg>
+From: =?windows-1251?B?MjUtMjkg6P7r/yAyMDA1IOMu?= <apposite@abv.bg>
+To: konovalov@pskov.ru
+Subject: =?windows-1251?B?zOXm5PPt4PDu5O375SDx8uDt5ODw8vsg9Ojt4O3x7uLu6SDu8vfl8u3u8fLo?=
+Date: Tue, 19 Jul 2005 04:06:20 +0000
+MIME-Version: 1.0
+Content-Type: multipart/related;
+    type="multipart/alternative";
+    boundary="----=_NextPart_000_0000_C434775E.A65B6BEC"
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook Express V6.00.2900.2180
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180
+
+.
+msg # 2
+Return-Path: <atrium@altavista.de>
+Received: from 61.66.105.177 (ip-61-66-105-177.digiport.net.tw [61.66.105.177] (may be forged))
+    by mx1.pskov.ru (8.12.9p2/8.12.9) with SMTP id j6J4MrAg017311
+    for <konovalov@mx1.pskov.ru>; Tue, 19 Jul 2005 08:22:58 +0400 (MSD)
+    (envelope-from atrium@altavista.de)
+Message-ID: <9a6101c58c17$7af825f7$8d85284e@altavista.de>
+From: =?windows-1251?B?MjUtMjkg6P7r/yAyMDA1IOMu?= <atrium@altavista.de>
+To: konovalov@mx1.pskov.ru
+Subject: =?windows-1251?B?zOXm5PPt4PDu5O375SDx8uDt5ODw8vsg9Ojt4O3x7uLu6SDu8vfl8u3u8fLo?=
+Date: Tue, 19 Jul 2005 04:06:20 +0000
+MIME-Version: 1.0
+Content-Type: multipart/related;
+    type="multipart/alternative";
+    boundary="----=_NextPart_000_0000_C434775E.A65B6BEC"
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook Express V6.00.2900.2180
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180
+
+.
+msg # 3
+Return-Path: <mnl@kola.com>
+Received: from 202.64.82.222 ([202.64.82.222])
+    by mx1.pskov.ru (8.12.9p2/8.12.9) with SMTP id j6J4PJAh017351;
+    Tue, 19 Jul 2005 08:25:25 +0400 (MSD)
+    (envelope-from mnl@kola.com)
+Message-Id: <200507190425.j6J4PJAh017351@mx1.pskov.ru>
+From: =?koi8-r?B?887Fx9XSIPou+i4=?= <mnl@kola.com>
+To: tsymfhkykn <tsymfhkykn@pskov.ru>
+Subject: =?koi8-r?B?7cXOxcTWzcXO1CDOwSDP087P18Ugy8HexdPU18EgwsnazsXTLdDSz8PF09PP1w==?=
+Date: Tue, 19 Jul 2005 08:31:18 +0400
+Reply-To: mnl@kola.com
+Mime-Version: 1.0
+Content-Type: text/html; charset="koi8-r"
+X-Mailer: Microsoft Outlook Express 6.00.2600.0000
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2600.0000
+
+.
+msg # 4
+Return-Path: <ljti@pcta.com>
+Received: from 211.221.211.191 ([211.221.211.191])
+    by mx1.pskov.ru (8.12.9p2/8.12.9) with SMTP id j6J5EhAh019202;
+    Tue, 19 Jul 2005 09:15:23 +0400 (MSD)
+    (envelope-from ljti@pcta.com)
+Message-Id: <200507190515.j6J5EhAh019202@mx1.pskov.ru>
+From: =?koi8-r?B?8MnOw8XXIPou9y4=?= <ljti@pcta.com>
+To: txmwfvp <txmwfvp@pskov.ru>
+Subject: =?koi8-r?B?7/L19unlIOLl+iDs6ePl7vrp6SDR1Mk=?=
+Date: Tue, 19 Jul 2005 09:22:22 +0400
+Reply-To: ljti@pcta.com
+Mime-Version: 1.0
+Content-Type: text/html; charset="koi8-r"
+X-Mailer: Microsoft Outlook Express 6.00.2600.0000
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2600.0000
+
+.

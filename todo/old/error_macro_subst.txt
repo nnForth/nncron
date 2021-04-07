@@ -1,0 +1,107 @@
+From ???@0x00001241 Tue Jul 08 11:22:21 2003
+Path: ddt.demos.su!not-for-mail
+From: "Alexandr Sobol" <alexandr_sobol@mtu-net.ru>
+Newsgroups: fido7.ru.nncron
+Subject: Re: Отлов ошибки зависания крона и вопрос про время (Year@ и т.д.). Есть!
+Date: Tue, 8 Jul 2003 07:22:21 +0000 (UTC)
+Organization: MTU-Intel ISP
+Lines: 76
+Sender: fido7@ddt.demos.su
+Approved: <gateway@fido7.ru>
+Message-ID: <bedrej$1a5o$1@gavrilo.mtu.ru>
+References: <be9irk$g6q$1@gavrilo.mtu.ru>
+NNTP-Posting-Host: ddt.demos.su
+X-Trace: ddt.demos.su 1057648941 50848 194.87.13.37 (8 Jul 2003 07:22:21 GMT)
+X-Complaints-To: gatekeeper@fido7.ru
+NNTP-Posting-Date: Tue, 8 Jul 2003 07:22:21 +0000 (UTC)
+X-Authentication-Warning: gavrilo.mtu.ru: news set sender to news-bounce@mtu.ru using -f
+X-BeforeModerator-Path: not-for-mail
+X-BeforeModerator-NNTP-Posting-Host: ppp97-253.dialup.mtu-net.ru
+X-BeforeModerator-X-Trace: gavrilo.mtu.ru 1057648916 43192 212.188.97.253 (8 Jul 2003 07:21:56 GMT)
+X-BeforeModerator-X-Complaints-To: usenet-abuse@mtu.ru
+X-BeforeModerator-NNTP-Posting-Date: Tue, 8 Jul 2003 07:21:56 +0000 (UTC)
+X-Priority: 3
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2800.1123
+FL-Build: Fidolook 2002 (SL) 6.0.2800.85 - 28/1/2003 19:07:30
+X-Newsreader: Microsoft Outlook Express 6.00.2800.1123
+X-MSMail-Priority: Normal
+X-Comment-To: Alexandr Sobol
+X-FTN-REPLYADDR: "Alexandr Sobol" <alexandr_sobol@mtu-net.ru>
+Xref: ddt.demos.su fido7.ru.nncron:4102
+
+    Далее:
+
+Исправил я в этой глючащей задаче свою ошибку со стеком. И нашел один
+чудовищный косяк, который по крайней мере мог иногда приводить к зависаниям
+и ошибкам при компиляции.
+Косяк состоит в следующем:
+У меня есть большая задача и я решил упросить ее введя новое слово. А т.к. в
+том куске задачи, который я хотел загнать в слово встречается GET-REG:,
+причем, с разными путями. Я, сначала _успешно протестировав_ конструкцию
+вида GET-REG: "path%variable @%", стал ее применять в этом слове (слово
+забирало со стека число для этой переменной). Конструкцию я эту включил в
+слово, наверно еще в позапрошлой бете. Все было ок (не считая ошибок стека
+из-за моего ляпа). Причем не просто ок - эта задача до сих пор работает у
+моего друга (на 7-ой бете) и крон там, насколько я знаю, таких перлов при
+компиляции не выдает. (Hо это - я еще перепроверю.)
+Вобщем, я вчера начал искать ошибку стека в этой задаче и попутно обнаружил
+(т.к. консоль была открыта) кучу ошибок "Error macro variable substitution"
+после определенного места. С этим я вышел на GET-REG: с %переменной% в пути.
+Убрав переменную из пути GET-REG от ошибки я избавился.
+Привожу кусок консоли, когда я искал ошибку стека и напоролся на "Error
+macro variable substitution".
+
+=========Hачало цитаты==============
+Error macro variable substitution:
+BaD-Success-num @
+Error macro variable substitution:
+WIN-ERR-STR
+Error macro variable substitution:
+CUR-NAME
+Error macro variable substitution:
+DD
+Error macro variable substitution:
+MM
+Error macro variable substitution:
+YYYY
+Error macro variable substitution:
+hh
+Error macro variable substitution:
+mm
+Error macro variable substitution:
+hh
+Error macro variable substitution:
+mm
+Error macro variable substitution:
+ss
+Error macro variable substitution:
+ThreadId
+=========Конец цитаты===============
+
+Тут я добавлю, что после появления этой ошибки - крон у меня всегда выдавал
+ту самую ошибку "Invalid handle" (понятно, что в определенных задачах) и
+глючил при компиляции!
+
+К сожалению, с тех пор, как я исправил ошибку с переменной в пути GET-REG:,
+крон уже один раз завис. Правда, странно он это сделал. Рассказываю: когда я
+неоднакратно попробовал вызвать меню крона нажатием на правую кнопку мыши на
+его иконке в трее - меню не появлялось. Я стал ждать. У меня работает
+отдельной программой задача, которая следит за зависаниями крона (за
+переменной в регистре, которую крон раз в минуту генерирует). Вобщем, крон
+перезапустился без ошибок, причем, вроде, даже без помощи предназначеной на
+то отдельной программы (лог пуст и nncron.out не скопирован). Думается,
+намного повисев он выпал и был перезапущен nnguard.exe (nncron.out пуст).
+Все же, есть наконец весомая надежда, что по крайней мере, одна из причин
+зависании найдена (см. ошибку в логе предыдущего сообщения). И что выпадать
+крон при компиляции больше не будет.
+Однако, факт, что зависания начались очень давно, еще до этой истории с
+GET-REG: и переменной в его пути.
+
+ЗЫ
+Также интересно, что при тесте конструкции GET-REG: с переменной в пути -
+все ок. А вот в боевой ситуации - далеко идущий баг.
+
+    ____________________________
+    С уважением, Александр Соболь
+
+

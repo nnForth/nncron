@@ -1,0 +1,78 @@
+#CRONTAB FILE 
+# Classic crontab format:
+# Minutes Hours Days Months WeekDays Years Command
+# see 'example.tab'
+
+#( purge-cron-log
+    Time: 0 12 * * 5 *
+    Action: PURGE-OLD: "log\*.log" 7
+)#
+
+#( CopyPhotos
+SingleInstance
+WatchHotKey: "^@{0x43}"
+WatchDrive: *
+CREATE SD_IDs 2 C, S" 4E071229" S", S" 30A3BCFD" S",
+: isPhotoSD? { letter \ id-a id-u res -- ? }
+    FALSE TO res
+    letter GET-VOL-ID 2DUP TYPE CR
+    TO id-u TO id-a
+    SD_IDs COUNT 0 
+    ?DO ( abuf -- )
+        COUNT 2DUP id-a id-u COMPARE 0=
+        IF DROP TRUE TO res LEAVE 
+        ELSE + THEN
+    LOOP
+    DROP 
+    res ?DUP 0= IF 
+            S" %DRIVE-LETTER%:\copyphoto.txt" EVAL-SUBST EXIST? 
+            S" %DRIVE-LETTER%:\copyvideo.txt" EVAL-SUBST EXIST? OR
+    THEN
+;
+: ?HasDCIM FILE-EXIST: "%DRIVE-LETTER%\DCIM" IF S" DCIM" ELSE S" " THEN ;
+CREATE SDRIVE 1 C, 0 C,
+: DIR-EXIST? ( a u c - ?)
+    SDRIVE 1+ C! S" %SDRIVE COUNT%:\%1 esPICKS%" EVAL-SUBST 2DUP TYPE EXIST? DUP . CR ;
+
+: VIDEO-DIR 
+    S" V:\Videos" 2DUP EXIST? 0=
+    IF 2DROP S" C:\HOME\Videos" THEN
+;
+
+Action:
+\    MSG: "%DRIVE-LETTER DROP C@ GET-VOL-ID%"
+\    DRIVE-LETTER DROP C@ isPhotoSD?
+    [ CHAR Z ] LITERAL [ CHAR D ] LITERAL
+    DO
+        S" DCIM" I DIR-EXIST?
+        IF
+            ShowMinimized
+          START-APP: C:\bin\dcim.exe -i %SDRIVE COUNT%:\DCIM -o c:\HOME\Pictures -or V:\RAW -d -de -y -m *.jpg,*.jpeg
+          START-APP: C:\bin\dcim.exe -i %SDRIVE COUNT%:\DCIM -o c:\HOME\Pictures -or V:\RAW -d -de -y -m *.dng,*.pef,*.raf,*.cr3,*.nef
+          START-APP: C:\bin\dcim.exe -i %SDRIVE COUNT%:\DCIM -o %VIDEO-DIR%\PhotoCam -d -de -y -m *.mov,*.avi,*.mp4
+        THEN
+        S" VIDEO" I DIR-EXIST?
+        IF
+            ShowMinimized
+            START-APP: C:\bin\dcim.exe -i %SDRIVE COUNT%:\VIDEO -o %VIDEO-DIR%\Camera -d -c -de -y -m *.mp4
+        THEN
+	S" PRIVATE\M4ROOT\CLIP" I DIR-EXIST? 	S" PRIVATE\AVCHD\BDMV\STREAM" I DIR-EXIST? OR
+        IF
+            START-APP: C:\bin\dcim.exe -i %SDRIVE COUNT%:\PRIVATE -o %VIDEO-DIR%\Camera -d -c -y -m *.mp4,*.m2ts,*.mts -on "%%fYYYY%%%%fMM%%%%fDD%%-%%fhh%%%%fmm%%%%fss%%.%%fEXT%%"
+        THEN
+	
+	S" DCIM\*GOPRO" I DIR-EXIST?
+        IF
+            START-APP: C:\bin\dcim.exe -i %SDRIVE COUNT%:\DCIM -o %VIDEO-DIR%\GoPro -d -c -y -m *.mp4
+        THEN
+    LOOP
+)#
+
+
+#( CopyFujifilmAutosaved
+Time: 0 * * * * *
+Rule: FILE-EXIST: "C:\HOME\Pictures\fujifilm\2018_1002\*.JPG" 
+Action:
+   ShowMinimized
+   START-APP: C:\bin\dcim.exe -i C:\HOME\Pictures\fujifilm -o c:\HOME\Pictures -d -de -y -m *.jpg,*.jpeg,*.dng,*.pef,*.raf
+)#

@@ -1,0 +1,12 @@
+21:21:03 20592 TASK: CopyPhotos
+21:21:03 20592 Start: C:\bin\dcim.exe -i E:\DCIM -o c:\HOME\Pictures -or V:\RAW -d -de -y -m *.jpg,*.jpeg
+21:21:03 20592 Start result: 0
+21:21:03 20592 Start: C:\bin\dcim.exe -i E:\DCIM -o c:\HOME\Pictures -or V:\RAW -d -de -y -m *.dng,*.pef,*.raf,*.cr3,*.nef
+21:21:03 20592 Start result: 0
+21:21:03 20592 Start: C:\bin\dcim.exe -i E:\DCIM -o V:\Videos\PhotoCam -d -de -y -m *.mov,*.avi,*.mp4
+21:21:03 20592 Start result: 0
+22:26:22 22520 TASK: CopyPhotos
+22:26:28 22256 TASK: CopyPhotos
+22:26:51 17744 TASK: CopyPhotos
+22:27:06 24552 TASK: CopyPhotos
+22:27:47 13440 TASK: CopyPhotos

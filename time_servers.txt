@@ -1,0 +1,4 @@
+time.nist.gov
+clock.psu.edu
+finch.cc.ukans.edu
+ntp.css.gov

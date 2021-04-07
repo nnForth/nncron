@@ -1,0 +1,247 @@
+==================================================
+================= Constants
+==================================================
+
+0x1 CONSTANT WTS_CONSOLE_CONNECT
+0x2 CONSTANT WTS_CONSOLE_DISCONNECT
+0x3 CONSTANT WTS_REMOTE_CONNECT
+0x4 CONSTANT WTS_REMOTE_DISCONNECT
+0x5 CONSTANT WTS_SESSION_LOGON
+0x6 CONSTANT WTS_SESSION_LOGOFF
+0x7 CONSTANT WTS_SESSION_LOCK
+0x8 CONSTANT WTS_SESSION_UNLOCK
+0x9 CONSTANT WTS_SESSION_REMOTE_CONTROL
+
+1 CONSTANT NOTIFY_FOR_ALL_SESSIONS
+0 CONSTANT NOTIFY_FOR_THIS_SESSION
+0 CONSTANT WTS_CURRENT_SERVER
+0 CONSTANT WTS_CURRENT_SERVER_HANDLE
+\ CONSTANT WTS_CURRENT_SERVER_NAME
+-1 CONSTANT WTS_CURRENT_SESSION
+Possible pResponse values from WTSSendMessage()
+32000 CONSTANT IDTIMEOUT
+32001 CONSTANT IDASYNC
+1 CONSTANT WTS_WSD_LOGOFF
+2 CONSTANT WTS_WSD_SHUTDOWN
+4 CONSTANT WTS_WSD_REBOOT
+8 CONSTANT WTS_WSD_POWEROFF
+10 CONSTANT WTS_WSD_FASTREBOOT
+2147483647 CONSTANT WTS_EVENT_ALL
+8 CONSTANT WTS_EVENT_CONNECT
+1 CONSTANT WTS_EVENT_CREATE
+2 CONSTANT WTS_EVENT_DELETE
+16 CONSTANT WTS_EVENT_DISCONNECT
+0x80000000 CONSTANT WTS_EVENT_FLUSH
+256 CONSTANT WTS_EVENT_LICENSE
+64 CONSTANT WTS_EVENT_LOGOFF
+32 CONSTANT WTS_EVENT_LOGON
+0 CONSTANT WTS_EVENT_NONE
+4 CONSTANT WTS_EVENT_RENAME
+128 CONSTANT WTS_EVENT_STATECHANGE
+0 CONSTANT WTS_PROTOCOL_TYPE_CONSOLE
+1 CONSTANT WTS_PROTOCOL_TYPE_ICA
+2 CONSTANT WTS_PROTOCOL_TYPE_RDP
+1 CONSTANT VIRTUAL_CHANNEL_VERSION_WIN2000
+0 CONSTANT CHANNEL_EVENT_INITIALIZED
+1 CONSTANT CHANNEL_EVENT_CONNECTED
+2 CONSTANT CHANNEL_EVENT_V1_CONNECTED
+3 CONSTANT CHANNEL_EVENT_DISCONNECTED
+4 CONSTANT CHANNEL_EVENT_TERMINATED
+10 CONSTANT CHANNEL_EVENT_DATA_RECEIVED
+11 CONSTANT CHANNEL_EVENT_WRITE_COMPLETE
+12 CONSTANT CHANNEL_EVENT_WRITE_CANCELLED
+0 CONSTANT CHANNEL_RC_OK
+1 CONSTANT CHANNEL_RC_ALREADY_INITIALIZED
+2 CONSTANT CHANNEL_RC_NOT_INITIALIZED
+3 CONSTANT CHANNEL_RC_ALREADY_CONNECTED
+4 CONSTANT CHANNEL_RC_NOT_CONNECTED
+5 CONSTANT CHANNEL_RC_TOO_MANY_CHANNELS
+6 CONSTANT CHANNEL_RC_BAD_CHANNEL
+7 CONSTANT CHANNEL_RC_BAD_CHANNEL_HANDLE
+8 CONSTANT CHANNEL_RC_NO_BUFFER
+9 CONSTANT CHANNEL_RC_BAD_INIT_HANDLE
+10 CONSTANT CHANNEL_RC_NOT_OPEN
+11 CONSTANT CHANNEL_RC_BAD_PROC
+12 CONSTANT CHANNEL_RC_NO_MEMORY
+13 CONSTANT CHANNEL_RC_UNKNOWN_CHANNEL_NAME
+14 CONSTANT CHANNEL_RC_ALREADY_OPEN
+15 CONSTANT CHANNEL_RC_NOT_IN_VIRTUALCHANNELENTRY
+16 CONSTANT CHANNEL_RC_NULL_DATA
+17 CONSTANT CHANNEL_RC_ZERO_LENGTH
+1600 CONSTANT CHANNEL_CHUNK_LENGTH
+1 CONSTANT CHANNEL_FLAG_FIRST
+2 CONSTANT CHANNEL_FLAG_LAST
+0 CONSTANT CHANNEL_FLAG_MIDDLE
+256 CONSTANT CHANNEL_FLAG_FAIL
+16 CONSTANT CHANNEL_FLAG_SHOW_PROTOCOL
+32 CONSTANT CHANNEL_FLAG_SUSPEND
+64 CONSTANT CHANNEL_FLAG_RESUME
+0x80000000 CONSTANT CHANNEL_OPTION_INITIALIZED
+1073741824 CONSTANT CHANNEL_OPTION_ENCRYPT_RDP
+536870912 CONSTANT CHANNEL_OPTION_ENCRYPT_SC
+268435456 CONSTANT CHANNEL_OPTION_ENCRYPT_CS
+134217728 CONSTANT CHANNEL_OPTION_PRI_HIGH
+67108864 CONSTANT CHANNEL_OPTION_PRI_MED
+33554432 CONSTANT CHANNEL_OPTION_PRI_LOW
+8388608 CONSTANT CHANNEL_OPTION_COMPRESS_RDP
+4194304 CONSTANT CHANNEL_OPTION_COMPRESS
+2097152 CONSTANT CHANNEL_OPTION_SHOW_PROTOCOL
+30 CONSTANT CHANNEL_MAX_COUNT
+7 CONSTANT CHANNEL_NAME_LEN
+
+==================================================
+
+==================== Functions
+
+==================================================
+
+
+BOOL WTSQueryUserToken(ULONG SessionId,PHANDLE phToken);
+
+BOOL ProcessIdToSessionId(DWORD dwProcessId,DWORD* pSessionId);
+    If the calling process is not running in a Terminal Services environment,
+    the value returned in pSessionId is zero. Either VER_SUITE_TERMINAL or
+    VER_SUITE_SINGLEUSERTS in the wSuiteMask member of OSVERSIONINFOEX structure
+    indicates the presence of a Terminal Services environment.
+
+HANDLE WTSOpenServer(LPTSTR pServerName);
+pServerName [in] Pointer to a null-terminated string specifying the NetBIOS name
+of the terminal server.
+If the function succeeds, the return value is a handle to the specified server.
+If the function fails, the return value is NULL. To get extended error information,
+call GetLastError.
+When you are finished with the handle returned by WTSOpenServer, call the
+WTSCloseServer function to close it.
+You do not need to open a handle for operations performed on the terminal server
+on which your application is running. Use the constant WTS_CURRENT_SERVER_HANDLE
+instead.
+
+WTSEnumerateProcesses
+
+The WTSEnumerateProcesses function retrieves information about the active
+processes on a specified terminal server.
+
+BOOL WTSEnumerateProcesses(
+  HANDLE hServer,
+  DWORD Reserved,
+  DWORD Version,
+  PWTS_PROCESS_INFO* ppProcessInfo,
+  DWORD* pCount
+);
+Parameters
+hServer
+[in] Handle to a terminal server. Specify a handle opened by the WTSOpenServer function, or specify WTS_CURRENT_SERVER_HANDLE to indicate the terminal server on which your application is running.
+Reserved
+Reserved; must be zero.
+Version
+[in] Specifies the version of the enumeration request. Must be 1.
+ppProcessInfo
+[out] Pointer to a variable that receives a pointer to an array of WTS_PROCESS_INFO structures. Each structure in the array contains information about an active process on the specified terminal server. To free the returned buffer, call the WTSFreeMemory function.
+pCount
+[out] Pointer to a variable that receives the number of WTS_PROCESS_INFO structures returned in the ppProcessInfo buffer.
+Return Values
+
+If the function succeeds, the return value is a nonzero value.
+
+If the function fails, the return value is zero. To get extended error information, call GetLastError.
+
+==================================================
+
+====================== Messages
+
+==================================================
+* WM_WTSSESSION_CHANGE
+
+The WM_WTSSESSION_CHANGE message notifies applications of changes in session state.
+
+The window receives this message through its WindowProc function.
+
+LRESULT CALLBACK WindowProc(
+  HWND hWnd,       // handle to window
+  UINT Msg,        // WM_WTSSESSION_CHANGE
+  WPARAM wParam,   // session state change event
+  LPARAM lParam    // session ID
+);
+Parameters
+hWnd
+[in] Handle to the window.
+Msg
+[in] Specifies the message (WM_WTSSESSION_CHANGE).
+wParam
+[in] Status code describing the reason the session state change notification
+was sent. This parameter can be one of the following values.
+Value	Meaning	
+WTS_CONSOLE_CONNECT
+0x1	A session was connected to the console session.	
+WTS_CONSOLE_DISCONNECT
+0x2	A session was disconnected from the console session.	
+WTS_REMOTE_CONNECT
+0x3	A session was connected to the remote session.	
+WTS_REMOTE_DISCONNECT
+0x4	A session was disconnected from the remote session.	
+WTS_SESSION_LOGON
+0x5	A user has logged on to the session.	
+WTS_SESSION_LOGOFF
+0x6	A user has logged off the session.	
+WTS_SESSION_LOCK
+0x7	A session has been locked.	
+WTS_SESSION_UNLOCK
+0x8	A session has been unlocked.	
+WTS_SESSION_REMOTE_CONTROL
+0x9	A session has changed its remote controlled status. To determine the
+status, call GetSystemMetrics and check the SM_REMOTECONTROL metric.	
+lParam
+[in] The identifier of the session.
+Return Values
+
+The return value is ignored.
+Remarks
+
+This message is sent only to applications that have registered to receive this
+message by calling WTSRegisterSessionNotification.
+
+Examples of how applications can respond to this message include releasing or
+acquiring console-specific resources, determining how a screen is to be
+painted, or triggering console animation effects.
+
+Requirements
+
+Client: Requires Windows XP.
+Server: Requires Windows Server 2003.
+Header: Declared in Winuser.h; include Windows.h.
+
+See Also
+WTSRegisterSessionNotification, WTSUnRegisterSessionNotification
+==================================================
+
+======================= Structures
+
+==================================================
+WTS_PROCESS_INFO
+
+The WTS_PROCESS_INFO structure contains information about a process running on a terminal server.
+
+typedef struct _WTS_PROCESS_INFO {
+  DWORD SessionId;
+  DWORD ProcessId;
+  LPTSTR pProcessName;
+  PSID pUserSid;
+} WTS_PROCESS_INFO, 
+
+*PWTS_PROCESS_INFO;
+Members
+SessionId
+Terminal Services session identifier for the session associated with the process.
+ProcessId
+Process identifier that uniquely identifies the process on the terminal server.
+pProcessName
+Pointer to a null-terminated string containing the name of the executable file associated with the process.
+pUserSid
+Pointer to the user SID in the processs primary access token. For more information about SIDs and access tokens, see Access Control.
+Requirements
+
+Client: Requires Windows XP or Windows 2000 Professional.
+Server: Requires Windows Server 2003 or Windows 2000 Server.
+Redistributable: Requires Terminal Server 4.0 SP4 on Windows NT 4.0 SP4.
+Unicode: Declared as Unicode and ANSI structures.
+Header: Declared in Wtsapi32.h.

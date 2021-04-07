@@ -1,0 +1,67 @@
+ea9
+<HTML>
+<link href="manager/style.css" rel="stylesheet" type="text/css">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<body bgcolor="#F6F6F6" link="#006FFF" leftmargin="5" topmargin="5" marginwidth="5" marginheight="5">
+
+<form name=Ch0012 action=account.php method=post><table width=500 border=0 cellspacing=0 cellpadding=0><tr><td class=blankTd>
+  <table width=100% border=0 cellpadding=5 cellspacing=0>
+   <tr>
+     <td class=zag style="background-image:url(manager/00/ug3.gif);background-position:left top;background-repeat:no-repeat;">Новый город ООО</td>
+     <td class=zag style="background-image:url(manager/00/ug4.gif);background-position:right top;background-repeat:no-repeat;"><font color=yellow><b>Текущий IP: 83.234.64.219</b></font></td>
+   </tr>
+   <tr>
+     <td colspan=2 class=cm>Договор N <b>5080</b></td>
+   </tr>
+   <tr>
+     <td class=cl>Тариф:</td>
+     <td width=40% class=cm>1500</td>
+   </tr>
+   <tr>
+     <td class=cl>Трафик, включенный в абонентскую плату:</td>
+     <td class=cm>256 Mb</td>
+   </tr>
+ </table>
+ <table width=100%  border=0 cellpadding=5 cellspacing=0>
+   <tr class=none>
+     <td width=1 class=f01><img src=../00/f01.gif width=16 height=7></td>
+     <td colspan=3 class=blankTd>Текущий Период</td>
+   </tr>
+   <tr class=none>
+     <td class=f02><img src=../00/f02.gif width=16 height=7></td>
+     <td width=50% class=blankTd><select name=perMonth style="width:99%;"><option value=1 selected>Январь</option><option value=2>Февраль</option><option value=3>Март</option><option value=4>Апрель</option><option value=5>Май</option><option value=6>Июнь</option><option value=7>Июль</option><option value=8>Август</option><option value=9>Сентябрь</option><option value=10>Октябрь</option><option value=11>Ноябрь</option><option value=12>Декабрь</option></select> </td><td width=20% class=blankTd><select name=perYear style="width:99%;"><option>2006</option><option selected>2007</option><option>2008</option></select></td>
+      <td class=blankTd><input type=submit class=butt1 value="Сменить период" style="width:150px;"></td></tr></table>
+
+        <table width=100% border=0 cellpadding=5 cellspacing=0>
+        <tr>
+          <td class=zag style="background-image:url(manager/00/ug3.gif);background-position:left top;background-repeat:no-repeat;">Расход</td>
+          <td class=zag style="background-image:url(manager/00/ug4.gif);background-position:right top;background-repeat:no-repeat;">&nbsp;</td>
+        </tr>
+        <tr>
+          <td class=cl>Остаток средств на счете:</td>
+          <td width=40% class=cm align=right><font color=#009900>           0.04</font> р.</td>
+        </tr>
+          <tr>
+            <td class=cl>Скачано трафика:</td>
+            <td class=cm align=right><font color=#009900>           1.45 Mb</font></td>
+          </tr>
+          <tr>
+            <td class=cl>Скачано ночного трафика:</td>
+            <td class=cm align=right><font color=#009900>           0.00 Mb</font></td>
+          </tr>
+          <tr>
+            <td class=cl>Скачано локального трафика:</td>
+            <td class=cm align=right><font color=#009900>          43.55 Mb</font></td>
+          </tr>
+        </table></td>
+    </tr></table>
+    <a href=traf.php>Статистика о сессиях</a></form>
+<form name=order action=http://t4.pskov.ru/fpdf/order.php method=pos>
+       <input type=hidden name=fio_address value="Новый город ООО, ">
+       <input type=hidden name=dogovor value="5080">
+       Пополнить баланс на сумму: <input type=text name=summa value=300 style="width:40;"> руб. <input type=submit name=pay value="Печать квитанции" class=butt1></form>
+<font size=-2>* Для печати квитанции на Вашем компьютере должен быть установлен Adobe PDF Reader</font>
+
+</body></html>
+0
+
